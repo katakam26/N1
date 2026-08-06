@@ -1,0 +1,13 @@
+/* App wrapper controls for transition states */
+
+.app-content-wrapper.locked {
+  height: 100vh;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.app-content-wrapper.unlocked {
+  opacity: 1;
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}

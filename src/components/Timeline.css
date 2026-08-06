@@ -1,0 +1,319 @@
+/* Chronological alternating vertical timeline with 3D Flipping Cards */
+.timeline-section {
+  position: relative;
+  padding: 6rem 0;
+}
+
+.timeline-container {
+  position: relative;
+  max-width: 1000px;
+  margin: 4rem auto 0 auto;
+  padding: 2rem 0;
+}
+
+/* Static vertical line (background) */
+.timeline-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background-color: var(--line);
+  transform: translateX(-50%);
+}
+
+/* Active vertical line progression */
+.timeline-line-active {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4px;
+  background-color: var(--signal);
+  transform: translateX(-50%);
+  transition: height 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  z-index: 2;
+}
+
+.timeline-item {
+  position: relative;
+  width: 50%;
+  padding: 1.5rem 3rem;
+  margin-bottom: 2.5rem;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.timeline-item.left {
+  left: 0;
+  text-align: right;
+}
+
+.timeline-item.right {
+  left: 50%;
+  text-align: left;
+}
+
+/* Items Opacity / Live selection states */
+.timeline-item.inactive-item {
+  opacity: 0.45;
+}
+
+.timeline-item.active-item {
+  opacity: 1;
+  transform: scale(1.02);
+  z-index: 10;
+}
+
+/* Dot positioning */
+.timeline-dot-wrapper {
+  position: absolute;
+  top: 2.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+.timeline-item.left .timeline-dot-wrapper {
+  right: 0;
+  transform: translate(50%, -20%);
+}
+
+.timeline-item.right .timeline-dot-wrapper {
+  left: 0;
+  transform: translate(-50%, -20%);
+}
+
+/* Timeline Live Dots */
+.timeline-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.timeline-dot.future {
+  background-color: var(--paper-soft);
+  border: 2px solid var(--line);
+  box-shadow: none;
+}
+
+.timeline-dot.passed {
+  background-color: var(--signal);
+  border: 2.5px solid var(--paper);
+  box-shadow: 0 0 8px var(--signal-bright);
+}
+
+.timeline-dot.current {
+  background-color: var(--brass);
+  border: 3px solid var(--paper);
+  box-shadow: 0 0 12px var(--brass-bright);
+  transform: scale(1.2);
+}
+
+/* Pulse ring for active dot */
+.timeline-dot-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--brass-bright);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: dotPulseAnim 1.8s infinite ease-out;
+  pointer-events: none;
+}
+
+@keyframes dotPulseAnim {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* --- 3D Flipping Card Styling --- */
+.timeline-card-container {
+  perspective: 1000px;
+  width: 100%;
+  height: 270px;
+}
+
+.timeline-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+/* Perform flip when container is active/flipped */
+.timeline-card-container.flipped .timeline-card-inner {
+  transform: rotateY(180deg);
+}
+
+.timeline-card-front,
+.timeline-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  padding: 2rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  overflow: hidden;
+}
+
+/* Front Face */
+.timeline-card-front {
+  background-color: var(--paper);
+  box-shadow: var(--shadow-sm);
+  justify-content: space-between;
+  transition: border-color var(--transition-fast);
+}
+
+.timeline-card-container:hover .timeline-card-front {
+  border-color: var(--brass);
+}
+
+.flip-hint {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--brass-bright);
+  font-weight: 600;
+  text-align: right;
+  margin-top: auto;
+}
+
+/* Back Face */
+.timeline-card-back {
+  background-color: var(--paper-soft);
+  transform: rotateY(180deg);
+  border-color: var(--brass-bright);
+  box-shadow: var(--shadow-md), 0 0 15px rgba(211, 174, 115, 0.05);
+  justify-content: flex-start;
+  gap: 0.75rem;
+}
+
+/* Card Elements Formatting */
+.timeline-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+  width: 100%;
+  justify-content: space-between;
+}
+
+/* Alternating layout headers on front */
+.timeline-item.left .timeline-header {
+  flex-direction: row-reverse;
+}
+
+/* Ensure back face headers read left-to-right */
+.timeline-card-back .timeline-header {
+  flex-direction: row !important;
+}
+
+.timeline-year {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--brass);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.timeline-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--ink-soft);
+}
+
+.timeline-icon.text-gold {
+  color: var(--brass);
+}
+
+.timeline-card-title {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.timeline-card-title-back {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.timeline-card-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.timeline-card-desc {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* Responsive constraints */
+@media (max-width: 768px) {
+  .timeline-line {
+    left: 2rem;
+  }
+  .timeline-line-active {
+    left: 2rem;
+  }
+  .timeline-item {
+    width: 100%;
+    padding-left: 4.5rem;
+    padding-right: 1.5rem;
+    text-align: left !important;
+  }
+  .timeline-item.left {
+    left: 0;
+  }
+  .timeline-item.right {
+    left: 0;
+  }
+  .timeline-item.left .timeline-dot-wrapper,
+  .timeline-item.right .timeline-dot-wrapper {
+    left: 2rem !important;
+    right: auto !important;
+    transform: translate(-50%, 0) !important;
+    top: 2.5rem !important;
+  }
+  
+  /* Reset headers to standard on mobile screen sizes */
+  .timeline-item.left .timeline-header {
+    flex-direction: row;
+  }
+  
+  .timeline-card-container {
+    height: 310px; /* Taller on mobile to avoid overflow */
+  }
+  
+  .timeline-card-front,
+  .timeline-card-back {
+    padding: 1.25rem 1.5rem;
+  }
+}

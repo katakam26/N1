@@ -1,0 +1,339 @@
+.hero-section {
+  min-height: 100vh;
+  padding-top: 120px;
+  padding-bottom: 8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 80% 20%, rgba(176, 139, 79, 0.08) 0%, transparent 60%);
+}
+
+.hero-container {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 4rem;
+  z-index: 10;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero-title {
+  font-size: 4rem;
+  font-weight: 850;
+  line-height: 1.1;
+  margin-top: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.highlight-text {
+  color: var(--brass);
+  position: relative;
+}
+
+.highlight-text::after {
+  content: '';
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background-color: var(--brass-bright);
+  opacity: 0.3;
+  z-index: -1;
+}
+
+.hero-role {
+  font-family: var(--font-body);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-bottom: 0.25rem;
+}
+
+.hero-affiliation {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--brass);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: block;
+  margin-bottom: 1.5rem;
+}
+
+.hero-description {
+  font-size: 1.1rem;
+  color: var(--ink-soft);
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+}
+
+.hero-description strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* Hero Visual Graphic */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.visual-circle {
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  background-color: var(--paper-soft);
+  box-shadow: var(--shadow-md);
+}
+
+.visual-inner-ring {
+  position: absolute;
+  width: 80%;
+  height: 80%;
+  border-radius: 50%;
+  border: 1px dashed var(--line);
+}
+
+.visual-core {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background-color: var(--ink);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.visual-photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.1);
+  transition: opacity var(--transition-normal), transform var(--transition-normal);
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+.visual-monogram {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--brass);
+  letter-spacing: -2px;
+  transition: opacity var(--transition-normal);
+}
+
+.visual-circle:hover .visual-photo {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.visual-circle:hover .visual-monogram {
+  opacity: 0;
+}
+
+/* Floating Tag Styling */
+.float-tag {
+  position: absolute;
+  padding: 0.6rem 1.2rem;
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.tag-1 {
+  top: 15%;
+  left: -20px;
+  border-left: 3px solid var(--signal);
+  animation: floatAnim1 6s infinite ease-in-out;
+}
+
+.tag-2 {
+  top: 10%;
+  right: -20px;
+  border-left: 3px solid var(--brass);
+  animation: floatAnim2 7s infinite ease-in-out;
+}
+
+.tag-3 {
+  bottom: 20%;
+  left: -40px;
+  border-left: 3px solid var(--maroon);
+  animation: floatAnim3 5.5s infinite ease-in-out;
+}
+
+.tag-4 {
+  bottom: 15%;
+  right: -30px;
+  border-left: 3px solid var(--node-blue);
+  animation: floatAnim4 6.5s infinite ease-in-out;
+}
+
+/* Wave Background Animation Layer */
+.hero-waves {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  z-index: 1;
+}
+
+.waves {
+  position: relative;
+  width: 100%;
+  height: 120px;
+  margin-bottom: -7px;
+  min-height: 100px;
+  max-height: 150px;
+}
+
+/* Wave Parallax */
+.parallax > use {
+  animation: moveWave 25s cubic-bezier(.55,.5,.45,.5) infinite;
+}
+.parallax > use:nth-child(1) {
+  animation-delay: -2s;
+  animation-duration: 7s;
+}
+.parallax > use:nth-child(2) {
+  animation-delay: -3s;
+  animation-duration: 10s;
+}
+.parallax > use:nth-child(3) {
+  animation-delay: -4s;
+  animation-duration: 13s;
+}
+.parallax > use:nth-child(4) {
+  animation-delay: -5s;
+  animation-duration: 20s;
+}
+
+/* Animations */
+@keyframes moveWave {
+  0% {
+    transform: translate3d(-90px, 0, 0);
+  }
+  100% {
+    transform: translate3d(85px, 0, 0);
+  }
+}
+
+@keyframes floatAnim1 {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-10px) rotate(1deg); }
+}
+
+@keyframes floatAnim2 {
+  0%, 100% { transform: translateY(0) rotate(1deg); }
+  50% { transform: translateY(-12px) rotate(-1deg); }
+}
+
+@keyframes floatAnim3 {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+
+@keyframes floatAnim4 {
+  0%, 100% { transform: translateY(0) rotate(2deg); }
+  50% { transform: translateY(-14px) rotate(-2deg); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .hero-title {
+    font-size: 3.2rem;
+  }
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .hero-visual {
+    margin-top: 2rem;
+    order: -1;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .btn-primary, .btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+  .visual-circle {
+    width: 260px;
+    height: 260px;
+  }
+  .float-tag {
+    font-size: 0.7rem;
+    padding: 0.4rem 0.8rem;
+  }
+}
+
+/* --- Typewriter Animation Styling --- */
+.typewriter-text {
+  font-family: var(--font-body);
+  font-weight: 750;
+  color: var(--brass-bright);
+  border-bottom: 2px solid var(--brass);
+  padding-bottom: 2px;
+  position: relative;
+  display: inline-block;
+  min-width: 250px; /* Prevent layout reflow shifts */
+  text-align: left;
+}
+
+.typewriter-cursor {
+  font-weight: 200;
+  color: var(--brass-bright);
+  animation: blinkCursor 0.8s step-end infinite;
+  position: absolute;
+  margin-left: 2px;
+}
+
+@keyframes blinkCursor {
+  from, to { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@media (max-width: 576px) {
+  .typewriter-text {
+    min-width: 200px;
+  }
+}
