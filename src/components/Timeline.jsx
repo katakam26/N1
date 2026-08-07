@@ -66,7 +66,7 @@ const Timeline = () => {
         <span className="eyebrow">CHRONOLOGICAL JOURNEY</span>
         <h2 className="section-title">Teaching & Projects</h2>
         <p className="section-desc">
-          An interactive horizontal timeline tracking academic milestones, supervision histories, and leadership roles. Click cards/nodes to explore.
+          Explore Dr. Nagamani's academic milestones, spanning early research in Telugu Automatic Speech Recognition (ASR), post-graduate project supervisions, international conference operations at IHCI, and her current role teaching and leading cognitive systems research at UoH.
         </p>
 
         <div className="journey-layout">
