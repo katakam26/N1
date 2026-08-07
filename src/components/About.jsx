@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Award, BookOpen, Users, ShieldAlert } from 'lucide-react';
 import './About.css';
 
@@ -27,6 +27,46 @@ const About = () => {
   ];
 
   const highlightsRef = useRef(null);
+
+  const bioPhrases = [
+    "Artificial Intelligence (AI)",
+    "Cognitive Science",
+    "Speech & Signal Processing"
+  ];
+  const [bioWordIdx, setBioWordIdx] = useState(0);
+  const [bioText, setBioText] = useState('');
+  const [bioIsDeleting, setBioIsDeleting] = useState(false);
+  const [bioSpeed, setBioSpeed] = useState(100);
+
+  useEffect(() => {
+    let timer;
+    const fullText = bioPhrases[bioWordIdx];
+
+    const handleType = () => {
+      if (!bioIsDeleting) {
+        setBioText(fullText.substring(0, bioText.length + 1));
+        setBioSpeed(100);
+
+        if (bioText === fullText) {
+          timer = setTimeout(() => setBioIsDeleting(true), 2500);
+          return;
+        }
+      } else {
+        setBioText(fullText.substring(0, bioText.length - 1));
+        setBioSpeed(50);
+
+        if (bioText === '') {
+          setBioIsDeleting(false);
+          setBioWordIdx((prev) => (prev + 1) % bioPhrases.length);
+        }
+      }
+
+      timer = setTimeout(handleType, bioSpeed);
+    };
+
+    timer = setTimeout(handleType, bioSpeed);
+    return () => clearTimeout(timer);
+  }, [bioText, bioIsDeleting, bioWordIdx]);
 
   useEffect(() => {
     const container = highlightsRef.current;
@@ -59,7 +99,14 @@ const About = () => {
               Dr. Nagamani Molakatala serves as an <strong>Associate Professor</strong> within the prestigious <strong>School of Computer and Information Sciences (SCIS)</strong> at the <strong>University of Hyderabad</strong>, India. Throughout her career, she has dedicated herself to academic excellence, innovative research, and student mentorship.
             </p>
             <p>
-              Her primary research interests lie at the convergence of <strong>Artificial Intelligence (AI), Cognitive Science, and Speech & Signal Processing</strong>. She has conducted significant work on Improving Telugu language automatic speech recognition (ASR) system accuracy through pronunciation variant and substitutional error analysis, as well as applying machine learning to solve real-world problems.
+              Her primary research interests lie at the convergence of{' '}
+              <span className="about-typewriter-container">
+                <strong className="about-typewriter-text">
+                  {bioText}
+                </strong>
+                <span className="about-cursor">|</span>
+              </span>
+              . She has conducted significant work on Improving Telugu language automatic speech recognition (ASR) system accuracy through pronunciation variant and substitutional error analysis, as well as applying machine learning to solve real-world problems.
             </p>
             <p className="pull-quote">
               "By integrating cognitive systems with deep AI models, we can move from simple pattern perception to active, human-like reasoning."
