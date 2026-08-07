@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, MapPin, ExternalLink, BookOpen, MessageSquare, Send } from 'lucide-react';
+import { Mail, MapPin, Phone, ExternalLink, BookOpen, MessageSquare, Send } from 'lucide-react';
 import './Contact.css';
 
 const Contact = () => {
@@ -42,9 +42,10 @@ const Contact = () => {
               <div>
                 <h4>Office Address</h4>
                 <p>
-                  Room 102, School of Computer and Information Sciences (SCIS),<br />
-                  University of Hyderabad, Gachibowli,<br />
-                  Hyderabad, Telangana, India - 500046
+                  Room No. N105, Old SCIS building,<br />
+                  School of Computer and Information Sciences,<br />
+                  University of Hyderabad, Prof C.R. Rao Road,<br />
+                  Gachibowli, Hyderabad, Telangana, BHARAT - 500046
                 </p>
               </div>
             </div>
@@ -54,8 +55,18 @@ const Contact = () => {
               <div>
                 <h4>Email Addresses</h4>
                 <p>
-                  <a href="mailto:nagamani@uohyd.ac.in" className="contact-link">nagamani@uohyd.ac.in</a><br />
-                  <a href="mailto:nagamani.molakatala@gmail.com" className="contact-link text-muted">nagamani.molakatala@gmail.com</a>
+                  <a href="mailto:nagamanics@uohyd.ac.in" className="contact-link">nagamanics@uohyd.ac.in</a><br />
+                  <a href="mailto:dcw2@uohyd.ac.in" className="contact-link text-muted">dcw2@uohyd.ac.in</a>
+                </p>
+              </div>
+            </div>
+
+            <div className="info-item">
+              <Phone className="info-icon" size={24} />
+              <div>
+                <h4>Office Phone</h4>
+                <p>
+                  <a href="tel:040-23134018" className="contact-link">040-23134018</a>
                 </p>
               </div>
             </div>

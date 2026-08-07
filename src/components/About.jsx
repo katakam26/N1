@@ -145,15 +145,8 @@ const About = () => {
               <li>
                 <span className="bullet"></span>
                 <div>
-                  <strong>IEEE Computer Society</strong>
-                  <span className="member-role">Professional Member</span>
-                </div>
-              </li>
-              <li>
-                <span className="bullet bg-teal"></span>
-                <div>
-                  <strong>IHCI Conference Reviewer</strong>
-                  <span className="member-role">Reviewer and session chair for Human-Computer Interaction journals</span>
+                  <strong>IEEE and IHCI Society Member</strong>
+                  <span className="member-role">Professional member, reviewer, and session chair for Intelligent Human-Computer Interaction conferences</span>
                 </div>
               </li>
               <li>
