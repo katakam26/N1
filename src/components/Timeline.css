@@ -1,148 +1,116 @@
-/* Chronological alternating vertical timeline with 3D Flipping Cards */
+/* Horizontal Progressive SVG Timeline with 3D Flipping Cards Row */
 .timeline-section {
   position: relative;
   padding: 6rem 0;
 }
 
-.timeline-container {
-  position: relative;
-  max-width: 1000px;
-  margin: 4rem auto 0 auto;
-  padding: 2rem 0;
-}
-
-/* Static vertical line (background) */
-.timeline-line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 2px;
-  background-color: var(--line);
-  transform: translateX(-50%);
-}
-
-/* Active vertical line progression */
-.timeline-line-active {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 4px;
-  background-color: var(--signal);
-  transform: translateX(-50%);
-  transition: height 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  z-index: 2;
-}
-
-.timeline-item {
-  position: relative;
-  width: 50%;
-  padding: 1.5rem 3rem;
-  margin-bottom: 2.5rem;
-  box-sizing: border-box;
-  cursor: pointer;
-  transition: opacity 0.4s ease, transform 0.4s ease;
-}
-
-.timeline-item.left {
-  left: 0;
-  text-align: right;
-}
-
-.timeline-item.right {
-  left: 50%;
-  text-align: left;
-}
-
-/* Items Opacity / Live selection states */
-.timeline-item.inactive-item {
-  opacity: 0.45;
-}
-
-.timeline-item.active-item {
-  opacity: 1;
-  transform: scale(1.02);
-  z-index: 10;
-}
-
-/* Dot positioning */
-.timeline-dot-wrapper {
-  position: absolute;
-  top: 2.5rem;
+.journey-layout {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  z-index: 5;
+  gap: 3rem;
+  margin-top: 3.5rem;
+  width: 100%;
 }
 
-.timeline-item.left .timeline-dot-wrapper {
-  right: 0;
-  transform: translate(50%, -20%);
+.journey-track-container {
+  width: 100%;
+  max-width: 800px;
+  background-color: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
 }
 
-.timeline-item.right .timeline-dot-wrapper {
-  left: 0;
-  transform: translate(-50%, -20%);
+.journey-svg {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
-/* Timeline Live Dots */
-.timeline-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  position: relative;
-  transition: all 0.3s ease;
+/* Line active transition */
+.journey-line-active {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 0;
+  transition: stroke 0.3s ease;
 }
 
-.timeline-dot.future {
-  background-color: var(--paper-soft);
-  border: 2px solid var(--line);
-  box-shadow: none;
+/* Labels */
+.journey-node-year {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  transition: all var(--transition-fast);
 }
 
-.timeline-dot.passed {
-  background-color: var(--signal);
-  border: 2.5px solid var(--paper);
-  box-shadow: 0 0 8px var(--signal-bright);
+.journey-node-year.active-node-year {
+  fill: var(--ink) !important;
+  opacity: 0.95;
+  font-weight: 700;
 }
 
-.timeline-dot.current {
-  background-color: var(--brass);
-  border: 3px solid var(--paper);
-  box-shadow: 0 0 12px var(--brass-bright);
-  transform: scale(1.2);
+/* Dots */
+.journey-dot {
+  cursor: pointer;
+  transition: all var(--transition-fast);
 }
 
-/* Pulse ring for active dot */
-.timeline-dot-pulse {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--brass-bright);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  animation: dotPulseAnim 1.8s infinite ease-out;
-  pointer-events: none;
+.journey-dot.passed {
+  fill: var(--signal);
+  stroke: var(--paper);
+  stroke-width: 2.5px;
+  opacity: 0.85;
 }
 
-@keyframes dotPulseAnim {
+.journey-dot.active,
+.journey-dot:hover {
+  fill: var(--brass-bright);
+  stroke: var(--paper);
+  stroke-width: 3.5px;
+  opacity: 1;
+}
+
+/* Glow Halo */
+.journey-active-glow {
+  fill: none;
+  stroke: var(--signal-bright);
+  stroke-width: 1px;
+  animation: journeyNodePulse 1.8s infinite ease-out;
+}
+
+@keyframes journeyNodePulse {
   0% {
-    transform: translate(-50%, -50%) scale(0.5);
+    r: 8px;
     opacity: 0.9;
+    stroke-width: 1px;
+  }
+  50% {
+    r: 18px;
+    opacity: 0.4;
+    stroke-width: 2px;
   }
   100% {
-    transform: translate(-50%, -50%) scale(1.5);
+    r: 28px;
     opacity: 0;
+    stroke-width: 1px;
   }
 }
 
-/* --- 3D Flipping Card Styling --- */
+/* --- Cards Horizontal Row & 3D Flip Styles --- */
+.journey-cards-row {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1000px;
+  gap: 1.5rem;
+}
+
 .timeline-card-container {
   perspective: 1000px;
-  width: 100%;
-  height: 270px;
+  flex: 1 1 220px;
+  max-width: 250px;
+  height: 295px;
+  cursor: pointer;
 }
 
 .timeline-card-inner {
@@ -153,7 +121,7 @@
   transform-style: preserve-3d;
 }
 
-/* Perform flip when container is active/flipped */
+/* Perform flip when container has flipped class */
 .timeline-card-container.flipped .timeline-card-inner {
   transform: rotateY(180deg);
 }
@@ -166,7 +134,7 @@
   backface-visibility: hidden;
   border-radius: 8px;
   border: 1px solid var(--line);
-  padding: 2rem;
+  padding: 1.5rem 1.25rem;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -188,7 +156,7 @@
 
 .flip-hint {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   color: var(--brass-bright);
   font-weight: 600;
   text-align: right;
@@ -202,27 +170,17 @@
   border-color: var(--brass-bright);
   box-shadow: var(--shadow-md), 0 0 15px rgba(211, 174, 115, 0.05);
   justify-content: flex-start;
-  gap: 0.75rem;
+  gap: 0.5rem;
 }
 
 /* Card Elements Formatting */
 .timeline-header {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.5rem;
   margin-bottom: 0.5rem;
   width: 100%;
   justify-content: space-between;
-}
-
-/* Alternating layout headers on front */
-.timeline-item.left .timeline-header {
-  flex-direction: row-reverse;
-}
-
-/* Ensure back face headers read left-to-right */
-.timeline-card-back .timeline-header {
-  flex-direction: row !important;
 }
 
 .timeline-year {
@@ -246,7 +204,7 @@
 
 .timeline-card-title {
   font-family: var(--font-display);
-  font-size: 1.4rem;
+  font-size: 1.25rem;
   font-weight: 700;
   color: var(--ink);
   line-height: 1.3;
@@ -254,7 +212,7 @@
 
 .timeline-card-title-back {
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--ink);
   line-height: 1.3;
@@ -262,7 +220,7 @@
 
 .timeline-card-subtitle {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 600;
   color: var(--ink-soft);
   text-transform: uppercase;
@@ -270,50 +228,40 @@
 }
 
 .timeline-card-desc {
-  font-size: 0.9rem;
-  line-height: 1.5;
+  font-size: 0.82rem;
+  line-height: 1.45;
   color: var(--ink-soft);
 }
 
 /* Responsive constraints */
+@media (max-width: 992px) {
+  .journey-cards-row {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+  }
+  .timeline-card-container {
+    flex: 0 0 calc(50% - 0.75rem);
+    max-width: 320px;
+    height: 270px;
+  }
+}
+
 @media (max-width: 768px) {
-  .timeline-line {
-    left: 2rem;
-  }
-  .timeline-line-active {
-    left: 2rem;
-  }
-  .timeline-item {
-    width: 100%;
-    padding-left: 4.5rem;
-    padding-right: 1.5rem;
-    text-align: left !important;
-  }
-  .timeline-item.left {
-    left: 0;
-  }
-  .timeline-item.right {
-    left: 0;
-  }
-  .timeline-item.left .timeline-dot-wrapper,
-  .timeline-item.right .timeline-dot-wrapper {
-    left: 2rem !important;
-    right: auto !important;
-    transform: translate(-50%, 0) !important;
-    top: 2.5rem !important;
-  }
-  
-  /* Reset headers to standard on mobile screen sizes */
-  .timeline-item.left .timeline-header {
-    flex-direction: row;
+  .journey-cards-row {
+    flex-direction: column;
+    align-items: center;
   }
   
   .timeline-card-container {
-    height: 310px; /* Taller on mobile to avoid overflow */
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 480px;
+    height: 245px;
   }
   
   .timeline-card-front,
   .timeline-card-back {
-    padding: 1.25rem 1.5rem;
+    padding: 1.5rem;
   }
 }

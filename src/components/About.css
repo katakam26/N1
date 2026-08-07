@@ -92,8 +92,7 @@
 
 /* Memberships Panel (Dark) */
 .about-panel-container {
-  position: sticky;
-  top: 120px;
+  position: relative;
 }
 
 .memberships-panel {
