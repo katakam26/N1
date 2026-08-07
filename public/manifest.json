@@ -1,0 +1,16 @@
+{
+  "short_name": "Nagamani SCIS",
+  "name": "Dr. Nagamani Molakatala - Academic Portfolio",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#F3EFE2",
+  "theme_color": "#0F1B2D",
+  "display": "standalone",
+  "orientation": "portrait"
+}
