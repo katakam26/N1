@@ -172,7 +172,6 @@ const Contact = () => {
           </div>
           <div className="footer-copy">
             <p>© {new Date().getFullYear()} Dr. Nagamani Molakatala. All rights reserved.</p>
-            <p className="footer-subtext">Built with React, Vanilla CSS & Google Fonts (Fraunces, Inter, IBM Plex Mono).</p>
           </div>
         </div>
       </footer>
