@@ -1,0 +1,48 @@
+[
+  { 
+    "year": 2012, "count": 1, "incremental": 1, "x": 70, "y": 405, 
+    "papers": ["Substitution error analysis for improving the word accuracy in Telugu language automatic speech recognition system"],
+    "desc": "Initiation of specialized research in Telugu Automatic Speech Recognition (ASR) lexical analysis."
+  },
+  { 
+    "year": 2013, "count": 2, "incremental": 1, "x": 160, "y": 370, 
+    "papers": ["Pronunciation Variant and Substitutional error analysis for Improving Telugu Language Lexical performance in ASR system Accuracy"],
+    "desc": "Expanding pronunciation dictionaries and modeling lexical performances for speech-to-text systems."
+  },
+  { 
+    "year": 2015, "count": 3, "incremental": 1, "x": 250, "y": 335, 
+    "papers": ["OpenCV libraries for Benzene Image Processing Applications using Python Programming"],
+    "desc": "Introducing Python-based computer vision routines for industrial chemical image profiling."
+  },
+  { 
+    "year": 2018, "count": 4, "incremental": 1, "x": 340, "y": 300, 
+    "papers": ["Detection of fuel adulteration through multivariate analysis using python programming"],
+    "desc": "Developing ML algorithms for chemical composition testing and multivariate diagnostics."
+  },
+  { 
+    "year": 2020, "count": 5, "incremental": 1, "x": 430, "y": 265, 
+    "papers": ["Fraudulent Practices in Dispensing Units and Technological Remedies"],
+    "desc": "Researching secure automated dispensing frameworks and fraud-prevention electronics."
+  },
+  { 
+    "year": 2021, "count": 7, "incremental": 2, "x": 520, "y": 195, 
+    "papers": [
+      "Multilayer tag extraction for Indian music recommendation systems", 
+      "eGovernance for Citizen Awareness and Corruption Mitigation Frameworks"
+    ],
+    "desc": "Simultaneous focus on speech feature extraction for recommendations and public governance infrastructure."
+  },
+  { 
+    "year": 2024, "count": 8, "incremental": 1, "x": 620, "y": 160, 
+    "papers": ["Fraudulent Practice Detection in Bullion Trade in Selling of Gold Jewellery Through AI Methods"],
+    "desc": "Application of automated AI methods for bullion transaction auditing and metal verify security."
+  },
+  { 
+    "year": 2026, "count": 10, "incremental": 2, "x": 720, "y": 90, 
+    "papers": [
+      "From perception to action: Integrating cognitive systems with deep AI models for enhanced human-like intelligence",
+      "Comparative Predictive Analysis Using QML and ML for Gold Purity Verification"
+    ],
+    "desc": "Transition to Hybrid Quantum Machine Learning and cognitive agent intelligence."
+  }
+]
