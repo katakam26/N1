@@ -22,7 +22,7 @@ const NodeGraph = () => {
 
   // Fetch initial data
   useEffect(() => {
-    fetch('/analytics.json')
+    fetch('analytics.json')
       .then(res => res.json())
       .then(data => {
         setAnalyticsData(data);
@@ -41,7 +41,7 @@ const NodeGraph = () => {
 
     const interval = setInterval(() => {
       // Hit local server
-      fetch('/analytics.json?t=' + Date.now())
+      fetch('analytics.json?t=' + Date.now())
         .then(res => res.json())
         .then(data => {
           // Trigger visual flash/pulse on the graph line
